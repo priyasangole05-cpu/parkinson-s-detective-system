@@ -1,48 +1,41 @@
-# parkinson-s-diagnosis
+ # Parkinson's Disease Diagnosis
+Parkinson's disease is a neurological disorder affecting more than 6 million people worldwide.
+Diagnosis is commonly performed through clinical assessments and progression scales.
+Diagnostic accuracy may vary depending on the medical practitioner's expertise.
+Manual assessments can be time-consuming and may lead to variations between examiners.
+This project proposes a Computer-Aided Diagnostic System to identify Parkinson's disease using MRI brain images.
+The system aims to reduce cross-examiner variability and improve the accuracy and efficiency of differentiating Parkinson's disease (PD) patients from healthy control subjects.
+ # Image Enhancement
+MRI images in the dataset contain variations in brightness, colour, and noise.
+Image enhancement techniques are applied to remove unwanted elements and improve image quality.
+Image filtering and histogram equalization are used to enhance contrast and make important features more identifiable.
+The image enhancement pipeline consists of the following steps:
+RGB to YUV Conversion: Converts RGB images into YUV colour space for better image processing.
+Gaussian Blur: Applied to the luminance (Y) channel to reduce noise and pixelation.
+CLAHE: Contrast Limited Adaptive Histogram Equalization is applied to the Y channel to improve local image contrast while controlling noise.
+Channel Merging: The enhanced Y channel is merged with the U and V channels.
+YUV to RGB Conversion: The processed image is converted back to RGB colour space for further processing.
 
-Parkinson’s disease is a neurological disorder with more than 6 million people worldwide
-suffering from it.It is commonly diagnosed using clinical assessments and progression scale
-which usually depends on the medical practitioner’s expertise ,and accuracy varies greatly
-between various examiners which also takes a long time to accurately diagnose.This paper
-proposes to develop a computer aided diagnostic method to diagnose PD patients using MRI
-images of the brain ,thus reducing cross examiner variability and the time required to accurately
-differentiate between PD and Control subjects.
-
-## Image Enhancement:
-The images present in the dataset have varying brightness,colour and noise ,to remove these
-unwanted elements from our training and testing images ,we apply image filtering operations
-and histogram equalisation for contrast enhancement ,for better identifiable features.
-In our study the image enhancement pipeline consists of converting the RGB image to YUV
-colour space, for accurate colour and features ,then the Luminance channel is filtered using
-gaussian blur to reduce the noise and pixelation,then contrast limited adaptive histogram
-equalisation is applied on the Y channel to improve the local image contrast while keeping the
-noise low.
-finally the the 3 channels Y,U and V are merged and converted to RGB colorspace for further
-processing
-
- note: to use the image enhancement technique please go to either parkisinsons_first_stage.ipynb or parkinsons_final_stage.ipynb and in the calling of the dataset functio change th eparameter enhance to true
+note: to use the image enhancement technique please go to either parkisinsons_first_stage.ipynb or parkinsons_final_stage.ipynb and in the calling of the dataset functio change th eparameter enhance to true
  
  ## First stage :
- 
-### region of interest extraction
+ # Region of Interest (ROI) Extraction
+MRI brain images contain multiple slices with different views and thicknesses of the brain.
+Different regions of the brain are analysed to identify the most relevant area for Parkinson's disease detection.
+The Substantia Nigra (SN) region is considered the primary region of interest in this study.
+The SN region is localized to distinguish between Parkinson's disease (PD) patients and healthy control subjects.
+Accurate localization helps improve the detection and classification process.
+A custom Convolutional Neural Network (CNN) is used to automatically differentiate images containing the SN region from those that do not.
 
-The images that the MRI dataset provides contain multiple slides of the brain and different
-studies might use different thickness of the slides . the most influencing region of the brain in the
-detection of Parkinson’s is the SN region , we localize the sn region to classify between pd
-and no pd ,to improve the accuracy of the localization we separate the images containing the SN
-region ,In this study we use a custom CNN for automatically differentiating SN in image and no
-sn in image
+# First Stage: Substantia Nigra Detection
 
-
- ## Final stage stage :
- 
-### classification
-
-final stage of the process is the classification of the Substantia nigra region as belonging to a
-Parkinson’s patient or a control. A modified version of the Alex Net with activation at the last
-fully connected layer having a sigmoid activation for the 2 classes and 6 convolutional layers ,to
-improve the feature vectors as compared to manually selected vectors, which are prone to
-changes in orientation and intensity.
-An image of the Substantia Nigra region in the MRI of size 512x512 is taken as an input by the
-convolutional neural network which can extract the features from the image autonomously for
-the classification of the image into the classes as PD or control.
+Identifies and localizes the Substantia Nigra (SN) region in MRI brain images.
+Separates MRI images containing the SN region from images without it.
+Uses a custom CNN model for automatic SN region detection.
+Helps extract the relevant brain region for further analysis.
+Final Stage: Classification
+Classifies the extracted Substantia Nigra region into two categories:
+Parkinson's Disease (PD): Identifies images belonging to Parkinson's disease patients.
+Control: Identifies images belonging to healthy individuals.
+Uses a modified AlexNet architecture for image classification.
+Applies activation at the last convolutional layer to improve feature extraction.
